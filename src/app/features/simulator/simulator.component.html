@@ -1,0 +1,199 @@
+<div class="contenedor">
+
+    <!-- ENCABEZADO -->
+
+    <div class="header">
+
+        <h1>🏥 SGSSS Health & Pay Simulator</h1>
+
+        <p>
+            Simulador de cotización e incapacidad médica
+        </p>
+
+    </div>
+
+    <!-- FORMULARIO -->
+
+    <form [formGroup]="form">
+
+        <div class="card">
+
+            <h2>Datos del trabajador</h2>
+
+            <label>Tipo de trabajador</label>
+
+            <select formControlName="tipoTrabajador">
+
+                <option value="Dependiente">
+                    Dependiente
+                </option>
+
+                <option value="Independiente">
+                    Independiente
+                </option>
+
+            </select>
+
+            <h2>Contratos</h2>
+
+            <div formArrayName="contratos">
+
+                <div class="contrato" *ngFor="let contrato of contratos.controls; let i=index" [formGroupName]="i">
+
+                    <div class="tituloContrato">
+
+                        <h3>
+                            Contrato {{i+1}}
+                        </h3>
+
+                        <button type="button" class="btnEliminar" (click)="eliminarContrato(i)">
+
+                            ✖
+
+                        </button>
+
+                    </div>
+
+                    <input type="number" formControlName="ingreso" placeholder="Ingrese el ingreso mensual">
+
+                </div>
+
+            </div>
+
+            <button class="btnAgregar" type="button" (click)="agregarContrato()">
+
+                + Agregar contrato
+
+            </button>
+
+        </div>
+
+        <!-- COTIZACIÓN -->
+
+        <div class="card">
+
+            <h2>Cotización</h2>
+
+            <label>
+                Valor sobre el que desea cotizar
+            </label>
+
+            <input type="number" formControlName="cotizacion">
+
+            <label>
+                Días de incapacidad
+            </label>
+
+            <input type="number" formControlName="diasIncapacidad">
+
+        </div>
+
+        <!-- BOTONES -->
+
+        <div class="botones">
+
+            <button type="button" class="calcular" (click)="calcular()">
+
+                Calcular
+
+            </button>
+
+            <button type="button" class="alejandro" (click)="cargarCasoAlejandro()">
+
+                Caso Alejandro
+
+            </button>
+
+            <button type="button" class="limpiar" (click)="limpiar()">
+
+                Limpiar
+
+            </button>
+
+        </div>
+
+    </form>
+
+    <!-- RESULTADOS -->
+
+    <div class="resultados" *ngIf="mostrarResultados">
+
+        <h2>
+
+            Resultados de la simulación
+
+        </h2>
+
+        <div class="cardsResultados">
+
+            <div class="resultado">
+
+                <h3>Total ingresos</h3>
+
+                <p>
+
+                    {{ totalIngresos | currency:'COP':'symbol':'1.0-0' }}
+
+                </p>
+
+            </div>
+
+            <div class="resultado">
+
+                <h3>IBC</h3>
+
+                <p>
+
+                    {{ ibc | currency:'COP':'symbol':'1.0-0' }}
+
+                </p>
+
+            </div>
+
+            <div class="resultado">
+
+                <h3>Salud (12.5%)</h3>
+
+                <p>
+
+                    {{ aporteSalud | currency:'COP':'symbol':'1.0-0' }}
+
+                </p>
+
+            </div>
+
+            <div class="resultado">
+
+                <h3>Pago EPS</h3>
+
+                <p>
+
+                    {{ pagoEPS | currency:'COP':'symbol':'1.0-0' }}
+
+                </p>
+
+            </div>
+
+            <div class="resultado">
+
+                <h3>Déficit</h3>
+
+                <p>
+
+                    {{ deficit | currency:'COP':'symbol':'1.0-0' }}
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="mensaje">
+
+            {{mensaje}}
+
+        </div>
+
+    </div>
+
+</div>
